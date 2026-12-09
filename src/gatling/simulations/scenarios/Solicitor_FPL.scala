@@ -169,7 +169,7 @@ object Solicitor_FPL {
         .header("accept", "application/vnd.uk.gov.hmcts.ccd-data-store-api.case-data-validate.v2+json;charset=UTF-8")
         .header("x-xsrf-token", "#{XSRFToken}")
         .body(ElFileBody("bodies/fpl/FPLOrdersAndDirectionsAdd.json"))
-        .check(substring("emergencyProtectionOrderDetails")))
+        .check(substring("emergencyProtectionOrders")))
     }
 
     .pause(MinThinkTime, MaxThinkTime)
@@ -397,7 +397,8 @@ object Solicitor_FPL {
         .get("/data/internal/cases/#{caseId}/event-triggers/enterRiskHarm?ignore-warning=false")
         .headers(Headers.commonHeader)
         .header("accept", "application/vnd.uk.gov.hmcts.ccd-data-store-api.ui-start-event-trigger.v2+json;charset=UTF-8")
-        .check(substring("Risk and harm to children")))
+        .check(substring("Risk and harm to children"))
+        .check(jsonPath("$.event_token").saveAs("event_token")))
 
       .exec(Common.waJurisdictions)
     }
