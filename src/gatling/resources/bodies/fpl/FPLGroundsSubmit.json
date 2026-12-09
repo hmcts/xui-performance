@@ -1,14 +1,47 @@
 {
   "data": {
-    "EPO_REASONING_SHOW": [],
-    "groundsForEPO": null,
+    "orders": {
+      "court": "115",
+      "address": {
+        "County": null,
+        "Country": null,
+        "PostCode": null,
+        "PostTown": null,
+        "AddressLine1": null,
+        "AddressLine2": null,
+        "AddressLine3": null
+      },
+      "epoType": null,
+      "excluded": null,
+      "orderType": [
+        "CARE_ORDER"
+      ],
+      "directions": "No",
+      "otherOrder": null,
+      "directionDetails": null,
+      "particularsOfChildren": [],
+      "emergencyProtectionOrders": [],
+      "particularsOfChildrenDetails": null,
+      "emergencyProtectionOrderDetails": null,
+      "emergencyProtectionOrderDirections": [],
+      "childAssessmentOrderContactDirections": null,
+      "childRecoveryOrderDirectionsAppliedFor": null,
+      "childAssessmentOrderAssessmentDirections": null,
+      "emergencyProtectionOrderDirectionDetails": null,
+      "educationSupervisionOrderDirectionsAppliedFor": null,
+      "educationSupervisionOrderPriorConsultationType": [],
+      "educationSupervisionOrderPriorConsultationOtherLA": null
+    },
     "grounds": {
       "hasThresholdDocument": "NO",
-      "thresholdDetails": "Free text",
+      "thresholdDetails": "Perf free text",
       "thresholdReason": [
         "beyondControl"
       ]
-    }
+    },
+    "secureAccommodationOrderType": "NO",
+    "contactWithChildInCareOrderType": null,
+    "refuseContactWithChildOrderType": null
   },
   "event": {
     "id": "enterGrounds",
