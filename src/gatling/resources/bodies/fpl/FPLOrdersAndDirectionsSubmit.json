@@ -1,13 +1,22 @@
 {
    "data": {
+      "representativeType": "LOCAL_AUTHORITY",
       "orders": {
          "epoType": null,
          "emergencyProtectionOrderDetails": null,
          "excluded": null,
          "emergencyProtectionOrderDirectionDetails": null,
          "otherOrder": null,
+         "childAssessmentOrderAssessmentDirections": null,
+         "childAssessmentOrderContactDirections": null,
+         "educationSupervisionOrderDirectionsAppliedFor": null,
+         "educationSupervisionOrderPriorConsultationOtherLA": null,
          "directions": "No",
          "directionDetails": null,
+         "secureAccommodationOrderSection": null,
+         "childRecoveryOrderDirectionsAppliedFor": null,
+         "particularsOfChildrenDetails": null,
+         "court": "115",
          "orderType": [
             "CARE_ORDER"
          ],
@@ -21,7 +30,9 @@
             "Country": null
          },
          "emergencyProtectionOrders": [],
-         "emergencyProtectionOrderDirections": []
+         "emergencyProtectionOrderDirections": [],
+         "educationSupervisionOrderPriorConsultationType": [],
+         "particularsOfChildren": []
       }
    },
    "event": {

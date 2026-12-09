@@ -46,6 +46,7 @@ object Solicitor_FPL {
     }
 
     .exec(getCookieValue(CookieKey("__auth__").saveAs("authToken")))
+
     .pause(MinThinkTime, MaxThinkTime)
 
     /*======================================================================================
@@ -59,8 +60,9 @@ object Solicitor_FPL {
         .header("accept", "application/vnd.uk.gov.hmcts.ccd-data-store-api.ui-start-case-trigger.v2+json;charset=UTF-8")
         .check(jsonPath("$.event_token").saveAs("event_token"))
         .check(substring("Start application")))
-        .exec(getCookieValue(CookieKey("XSRF-TOKEN").withDomain(BaseURL.replace("https://", "")).withSecure(true).saveAs("XSRFToken")))
     }
+
+    .exec(getCookieValue(CookieKey("XSRF-TOKEN").withDomain(BaseURL.replace("https://", "")).withSecure(true).saveAs("XSRFToken")))
 
     .pause(MinThinkTime, MaxThinkTime)
 
