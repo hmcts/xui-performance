@@ -1,6 +1,6 @@
 {
   "data": {
-    "caseName": "{#caseName}",
+    "caseName": "#{caseName}",
     "additionalApplicationType": [
       "C2_ORDER"
     ],
