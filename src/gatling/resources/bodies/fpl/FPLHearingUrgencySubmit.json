@@ -2,7 +2,11 @@
   "data": {
     "hearing": {
       "hearingUrgencyType": "STANDARD",
+      "hearingUrgencyDetails": null,
+      "withoutNotice": null,
+      "withoutNoticeReason": null,
       "respondentsAware": "Yes",
+      "respondentsAwareReason": null,
       "timeFrame": null,
       "reason": null,
       "reason2Days": null,
