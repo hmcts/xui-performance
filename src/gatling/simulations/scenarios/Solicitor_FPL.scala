@@ -381,6 +381,65 @@ object Solicitor_FPL {
 
       .pause(MinThinkTime, MaxThinkTime)
 
+  val fplRiskHarm =
+
+    /*======================================================================================
+    Click on the 'Risk and harm to children' link
+    ======================================================================================*/
+
+    group("XUI_FPL_170_RiskHarmChildren") {
+      exec(http("XUI_FPL_170_005_RiskHarmChildrenGetTasks")
+        .get("/workallocation/case/tasks/#{caseId}/event/enterRiskHarm/caseType/CARE_SUPERVISION_EPO/jurisdiction/PUBLICLAW")
+        .headers(Headers.commonHeader)
+        .check(substring("task_required_for_event")))
+
+      .exec(http("XUI_FPL_170_010_RiskHarmChildrenEventTrigger")
+        .get("/data/internal/cases/#{caseId}/event-triggers/enterRiskHarm?ignore-warning=false")
+        .headers(Headers.commonHeader)
+        .header("accept", "application/vnd.uk.gov.hmcts.ccd-data-store-api.ui-start-event-trigger.v2+json;charset=UTF-8")
+        .check(substring("Risk and harm to children")))
+
+      .exec(Common.waJurisdictions)
+    }
+
+    .pause(MinThinkTime, MaxThinkTime)
+
+    .group("XUI_FPL_180_RiskHarmChildrenAddDetails") {
+      exec(http("XUI_FPL_180_005_RiskHarmChildrenAddDetails")
+        .post("/data/case-types/CARE_SUPERVISION_EPO/validate?pageId=enterRiskHarm1")
+        .headers(Headers.commonHeader)
+        .header("accept", "application/vnd.uk.gov.hmcts.ccd-data-store-api.case-data-validate.v2+json;charset=UTF-8")
+        .body(ElFileBody("bodies/fpl/FPLRiskHarmAdd.json")))
+
+      .exec(Common.waJurisdictions)
+    }
+
+    .pause(MinThinkTime, MaxThinkTime)
+
+    .group("XUI_FPL_190_RiskHarmChildrenSubmit") {
+      exec(http("XUI_FPL_190_005_RiskHarmChildrenSubmit")
+        .post("/data/cases/#{caseId}/events")
+        .headers(Headers.commonHeader)
+        .header("accept", "application/vnd.uk.gov.hmcts.ccd-data-store-api.create-event.v2+json;charset=UTF-8")
+        .header("x-xsrf-token", "#{XSRFToken}")
+        .body(ElFileBody("bodies/fpl/FPLRiskHarmSubmit.json"))
+        .check(jsonPath("$.data.risks.whatKindOfRiskAndHarmToChildren[0]").is("PHYSICAL_HARM")))
+
+      .exec(http("XUI_FPL_190_010_ViewCase")
+        .get("/data/internal/cases/#{caseId}")
+        .headers(Headers.commonHeader)
+        .check(substring("""event_id":"enterRiskHarm""")))
+
+      .exec(Common.waJurisdictions)
+
+      .exec(Common.manageLabellingRoleAssignment)
+
+      .exec(Common.waJurisdictions)
+    }
+
+    .pause(MinThinkTime, MaxThinkTime)
+
+
   val fplLocalAuthority =
 
     /*======================================================================================

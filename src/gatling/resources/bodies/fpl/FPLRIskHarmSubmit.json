@@ -1,0 +1,28 @@
+{
+  "data": {
+    "risks": {
+      "anythingElseAffectingParenting": "Perf free text",
+      "physicalHarm": null,
+      "emotionalHarm": null,
+      "sexualAbuse": null,
+      "neglect": null,
+      "whatKindOfRiskAndHarmToChildren": [
+        "PHYSICAL_HARM"
+      ],
+      "factorsAffectingParenting": [
+        "ANYTHING_ELSE"
+      ],
+      "physicalHarmOccurrences": [],
+      "emotionalHarmOccurrences": [],
+      "sexualAbuseOccurrences": [],
+      "neglectOccurrences": []
+    }
+  },
+  "event": {
+    "id": "enterRiskHarm",
+    "summary": "",
+    "description": ""
+  },
+  "event_token": "#{event_token}",
+  "ignore_warning": false
+}
