@@ -1,6 +1,6 @@
 {
   "data": {
-    "caseName": "{#caseName}",
+    "caseName": "#{caseName}",
     "additionalApplicationType": [
       "C2_ORDER"
     ],
@@ -53,7 +53,7 @@
     "description": ""
   },
   "event_data": {
-    "caseName": "{#caseName}",
+    "caseName": "#{caseName}",
     "additionalApplicationType": [
       "C2_ORDER"
     ],

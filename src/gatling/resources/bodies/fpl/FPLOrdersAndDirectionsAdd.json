@@ -1,13 +1,9 @@
 {
   "data": {
+    "representativeType": "LOCAL_AUTHORITY",
     "orders": {
-      "epoType": null,
-      "emergencyProtectionOrderDetails": null,
-      "excluded": null,
-      "emergencyProtectionOrderDirectionDetails": null,
-      "otherOrder": null,
       "directions": "No",
-      "directionDetails": null,
+      "court": "115",
       "orderType": [
         "CARE_ORDER"
       ],
@@ -21,14 +17,10 @@
     "description": ""
   },
   "event_data": {
+    "representativeType": "LOCAL_AUTHORITY",
     "orders": {
-      "epoType": null,
-      "emergencyProtectionOrderDetails": null,
-      "excluded": null,
-      "emergencyProtectionOrderDirectionDetails": null,
-      "otherOrder": null,
       "directions": "No",
-      "directionDetails": null,
+      "court": "115",
       "orderType": [
         "CARE_ORDER"
       ],
